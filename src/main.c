@@ -2,11 +2,11 @@
 #include <stdio.h>
 #include <string.h>
 
-const int TAILLE_MAX_TITRE = 255;
-const int MAX_CHOIX = 10;
-const int MAX_BRANCHE = 255;
-const int MAX_PATH_LEN = 260;
-const int MAX_HISTOIRE = 10;
+#define TAILLE_MAX_TITRE 255
+#define MAX_CHOIX  10
+#define MAX_BRANCHE 255
+#define MAX_PATH_LEN 260
+#define MAX_HISTOIRE 10
 
 char nomHistoire[TAILLE_MAX_TITRE] = {0};
 char storyFlowBranches[MAX_BRANCHE][TAILLE_MAX_TITRE] = {0};
@@ -87,7 +87,6 @@ void histoire(){
 
     int storyEnded = 0;
     int branchId = 0;
-    char choix[MAX_CHOIX][TAILLE_MAX_TITRE] = {0};
     
     loadStoryFlow();
 
@@ -234,7 +233,6 @@ void printBranch(int branchId){
 
 int gotoBranch(int branchId, int choix){
     char newBranchName[TAILLE_MAX_TITRE];
-    char list[TAILLE_MAX_TITRE * MAX_CHOIX];
 
     strcpy_s(newBranchName, TAILLE_MAX_TITRE, storyFlowChoix[branchId][choix]);
 
