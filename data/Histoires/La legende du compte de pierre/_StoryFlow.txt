@@ -1,0 +1,69 @@
+Introduction
+La taverne,La chapelle,Vagabonder,La montagne
+La taverne
+Parler au tavernier,Parler au viellards,Flatter le chat,Quitter la taverne
+La chapelle
+La taverne,A l'interrieur de la chapelle
+Vagabonder
+La taverne,La chapelle
+A l'interrieur de la chapelle
+On m'a dit que vous aviez besoin d'aide,Je suis ici pour regler les problemes cause par le compte de pierre,Je m'appelle Adan enchente de faire votre connaissance madame
+Parler au tavernier
+Parler au viellards,Flatter le chat,Quitter la taverne
+Parler au viellards
+Parler au tavernier,Flatter le chat,Quitter la taverne
+Flatter le chat
+Parler au tavernier,Parler au viellards,Flatter le chat,Quitter la taverne
+Quitter la taverne
+La taverne,La chapelle,Vagabonder,La montagne
+La montagne
+Le petit ravin,La foret de chenes,La riviere,Retourner au village
+Je m'appelle Adan enchente de faire votre connaissance madame
+Je suis ici pour regler les problemes cause par le compte de pierre
+Je suis ici pour regler les problemes cause par le compte de pierre
+La taverne,La chapelle,Vagabonder,La montagne
+On m'a dit que vous aviez besoin d'aide
+Je suis ici pour regler les problemes cause par le compte de pierre,Je m'appelle Adan enchente de faire votre connaissance madame
+Le petit ravin
+La foret d'epinette,Le champ en fleur,Les ravins profonds
+La foret de chenes
+Le champ en fleur,Les ravins profonds
+La riviere
+Le champ en fleur,Les ravins profonds
+Le champ en fleur
+Introduction
+Les ravins profonds
+Introduction
+Retourner au village
+La taverne,La chapelle,Vagabonder,La montagne
+La foret d'epinette
+Approcher l'enter,Aller vers la droite,Aller vers la gauche
+Approcher l'enter
+Entrez dans le manoire,Aller vers la droite,Aller vers la gauche
+Aller vers la droite
+Entrer dans le solarium,Approcher l'enter,Aller vers la gauche
+Aller vers la gauche
+Monter par les vignes sur le balcon,Approcher l'enter,Aller vers la droite
+Entrez dans le manoire
+Lui serrer la main et discuter,Refuser et partir,Sortir votre epe
+Monter par les vignes sur le balcon
+Approcher l'enter,Aller vers la droite
+Lui serrer la main et discuter
+
+Refuser et partir
+Aller vers la droite,Aller vers la gauche
+Sortir votre epe
+
+Entrer dans le solarium
+Sortir du solarium,Demander de voir qui vous parle
+Sortir du solarium
+Approcher l'enter,Aller vers la gauche
+Demander de voir qui vous parle
+Sortir votre epe,Trouver une distraction
+Trouver une distraction
+Lui lancer un pot de fleur,Courir vers dans le manoire,Arracher la toile cachant le soleil
+Lui lancer un pot de fleur
+
+Courir vers dans le manoire
+
+Arracher la toile cachant le soleil

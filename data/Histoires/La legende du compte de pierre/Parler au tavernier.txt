@@ -1,0 +1,19 @@
+Vous approche le comptoire de la taverne, le grand homme maigre qui si tient deriere vous regarde intriguer, puis viens vous saluer.
+
+    "Bonjour mon brave!
+    C'est pas souvent qu'on voit des nouvelles tetes dans le coin.
+    Si c'est pas indiscret...  qu'est-ce que vous venez faire dans 
+    notre coin de pays?"
+
+Vous lui expliquer la raison de votre visite.
+
+    "Ah je vois, c'est Marcelin que vous avez rencontrer.
+    Ca fait quelques mois deja qu'on cherche a se debarasser du 
+    compte qui vie un peu plus haut dans la montagne. Il se fait 
+    appeler  le compte de pierre parce qu'il  transformerait les 
+    gens en pierre.  Passez par le petit ravin,  puis suivez les 
+    epinettes, vous trouverez son manoire."
+
+Il vous offre un breuvage puis vous souhaite bonne chance dans vos aventure.
+
+Que faite vous?

@@ -1,0 +1,8 @@
+Vous approcher l'enter du manoire. Les portes doubles sont imposantes et magnifiquement decorees. 
+
+Alors que vous alliez contemplez les details des portes, l'une d'entre elle souvre. Une voix grave et puissante vous parvient.
+
+    "Bienvenue dans ma demeur, vaillant aventuriez.
+    Entrez donc, je ne suis pas le terrible monstre que les gens du village pourrais vous laissez croire."
+
+Que faite vous?
