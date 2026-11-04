@@ -1,7 +1,5 @@
 #ifdef _WIN32
   #include <windows.h>
-  #include <consoleapi.h>
-  #include <winbase.h>
 #endif
 
 #include <stddef.h>
@@ -38,6 +36,11 @@ int main(){
     // Set console to UTF-8 output
     #ifdef _WIN32
         SetConsoleOutputCP(CP_UTF8);
+        // Enable ANSI escape sequences.
+        HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+        DWORD mode = 0;
+        GetConsoleMode(handle, &mode);
+        SetConsoleMode(handle, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING | ENABLE_PROCESSED_OUTPUT);
     #else
         printf("\033%G");
     #endif
@@ -128,7 +131,7 @@ int printFile(const char path[]){
     file = fopen(path, "r");
     size_t size;
 
-    while ((size = fread(textBuffer, 1, 256, file))) {
+    while ((size = fread(textBuffer, 1, 256, file))>0) {
         fwrite(textBuffer, 1, size, stdout);
     }
 
