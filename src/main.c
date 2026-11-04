@@ -1,16 +1,22 @@
-#include <stdint.h>
+#ifdef _WIN32
+  #include <windows.h>
+  #include <consoleapi.h>
+  #include <winbase.h>
+#endif
+
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
 #define TAILLE_MAX_TITRE 255
-#define MAX_CHOIX  10
+#define MAX_CHOIX 16
 #define MAX_BRANCHE 255
 #define MAX_PATH_LEN 260
-#define MAX_HISTOIRE 10
+#define MAX_HISTOIRE 255
 
 char nomHistoire[TAILLE_MAX_TITRE] = {0};
-char storyFlowBranches[MAX_BRANCHE][TAILLE_MAX_TITRE] = {0};
-char storyFlowChoix[MAX_BRANCHE][MAX_CHOIX][TAILLE_MAX_TITRE] = {0};
+char storyFlowBranches[MAX_BRANCHE][TAILLE_MAX_TITRE] = {0}; //TODO: Better data structure
+char storyFlowChoix[MAX_BRANCHE][MAX_CHOIX][TAILLE_MAX_TITRE] = {0}; //TODO: Better data structure
 
 void choisirHistoire();
 void histoire();
@@ -24,11 +30,18 @@ int gotoBranch(int branchId, int choix);
 void printStoryFlow();
 
 //TODO
-//  userInput()  handel meta command (quit, save, settings)
+//  userInput()  handles meta command (quit, save, settings)
 
 
 
 int main(){
+    // Set console to UTF-8 output
+    #ifdef _WIN32
+        SetConsoleOutputCP(CP_UTF8);
+    #else
+        printf("\033%G");
+    #endif
+    
     printf("\033[1;3;4;34;52m");
     printFile("data/bienvenue.txt");
     printf("\e[0m");
@@ -49,15 +62,14 @@ void choisirHistoire(){
     
     // Reads and stores all stories from liste.txt inside histoires.
     FILE *file;
-    errno_t err;
     char textBuffer[TAILLE_MAX_TITRE];
 
-    err = fopen_s(&file, "data/Histoires/liste.txt", "r");
-    if (err == 0){
+    file = fopen("data/Histoires/liste.txt","r");
+    if (file != NULL){
         int i = 0;
         while (fgets(textBuffer, TAILLE_MAX_TITRE, file)) {
             stripTraillingNewLine(textBuffer);
-            strcpy_s(histoires[i], TAILLE_MAX_TITRE, textBuffer);
+            strcpy(histoires[i],textBuffer);
             i++;
         }
     }
@@ -74,7 +86,7 @@ void choisirHistoire(){
     choixUtilisateur = getChoixUtilisateur(nbrHistoire);
 
     // Stores the chosen story in nomHistoire and print it.
-    strcpy_s(nomHistoire, TAILLE_MAX_TITRE, histoires[choixUtilisateur]);
+    strcpy(nomHistoire, histoires[choixUtilisateur]);
     stripTraillingNewLine(nomHistoire);
     printf("\n\e[1;3;36mNous allons commencer\e[0m %s\e[1;3;36m.\n", nomHistoire);
 }
@@ -109,25 +121,21 @@ void histoire(){
 // Affiche le contenu du fichier.
 int printFile(const char path[]){
     FILE *file;
-    errno_t err;
-    char textBuffer[100];
+    char textBuffer[256];
 
+    fwrite("\n", 1, 1, stdout);
 
-    err = fopen_s(&file, path, "r");
-    if (err == 0){
-        printf("\n");
-        //printf("Printing file : %s\n", path);
-        while (fgets(textBuffer, 100, file)) {
-            printf("%s", textBuffer);
-        }
-        printf("\n\n");
-        return 0;
-    } else {
-        printf("\e[91mERROR reading file : \e[31m%s\e[0m\n", path);
+    file = fopen(path, "r");
+    size_t size;
+
+    while ((size = fread(textBuffer, 1, 256, file))) {
+        fwrite(textBuffer, 1, size, stdout);
     }
 
-    
-    return 1;
+    fwrite("\n\n", 1, 2, stdout);
+
+    fclose(file);
+    return 0;
 }
 
 // Retourne le nombre de choix et print les choix.
@@ -152,7 +160,7 @@ int getChoixUtilisateur(int nbrChoix){
 
     while(choixValide == 0){
         printf("\n\e[1;3;36mEntrer le numero que vous desirez selectionner : \e[0m");
-        scanf_s("%d", &choixUtilisateur);
+        scanf("%d", &choixUtilisateur);
         choixUtilisateur--;
         if(choixUtilisateur >= 0 && choixUtilisateur < nbrChoix){
             choixValide = 1;
@@ -178,16 +186,14 @@ void stripTraillingNewLine(char buffer[]){
 // Remplie les Array "storyFlowChoix" et "storyFlowBranches" avec le fichier _StoryFlow.txt de l'histoire active(nomHistoire).
 void loadStoryFlow(){
     FILE *storyFlowFile;
-    errno_t err;
 
     // Makes path
     char path[MAX_PATH_LEN] = "data/Histoires/";
-    strcat_s(path,MAX_PATH_LEN,nomHistoire);
-    strcat_s(path,MAX_PATH_LEN,"/_StoryFlow.txt");
+    strcat(path,nomHistoire);
+    strcat(path,"/_StoryFlow.txt");
 
-    err = fopen_s(&storyFlowFile, path, "r");
-
-    if (err == 0){
+    storyFlowFile = fopen(path, "r");
+    if (storyFlowFile != NULL){
         int i = 0;
         int branchId = 0;
         char buffer[TAILLE_MAX_TITRE * MAX_CHOIX];
@@ -195,22 +201,21 @@ void loadStoryFlow(){
             stripTraillingNewLine(buffer);
             if (i%2 == 1){
                 // Split choix
-                char *context = NULL;
-                char *ptrToken = strtok_s(buffer, ",", &context);
+                char *ptrToken = strtok(buffer, ",");
                 int i = 0;
                 while (ptrToken != NULL) {
                     stripTraillingNewLine(ptrToken);
 
-                    strcpy_s(storyFlowChoix[branchId][i], TAILLE_MAX_TITRE, ptrToken);
+                    strcpy(storyFlowChoix[branchId][i], ptrToken);
 
-                    ptrToken = strtok_s(NULL, ",", &context);
+                    ptrToken = strtok(NULL, ",");
 
                     i++;
                 }
 
                 branchId++;
             } else {
-                strcpy_s(storyFlowBranches[branchId], TAILLE_MAX_TITRE * MAX_CHOIX, buffer);
+                strcpy(storyFlowBranches[branchId], buffer);
             }
             i++;
         }
@@ -222,10 +227,10 @@ void loadStoryFlow(){
 // Print le fichier corespondant au branchID donnée.
 void printBranch(int branchId){
     char path[MAX_PATH_LEN] = "data/Histoires/";
-    strcat_s(path,MAX_PATH_LEN,nomHistoire);
-    strcat_s(path,MAX_PATH_LEN,"/");
-    strcat_s(path,MAX_PATH_LEN,storyFlowBranches[branchId]);
-    strcat_s(path,MAX_PATH_LEN,".txt");
+    strcat(path,nomHistoire);
+    strcat(path,"/");
+    strcat(path,storyFlowBranches[branchId]);
+    strcat(path,".txt");
 
     printf("\n\e[1;3;4;36m%s\e[0m\n", storyFlowBranches[branchId]);
     printFile(path);
@@ -234,8 +239,7 @@ void printBranch(int branchId){
 int gotoBranch(int branchId, int choix){
     char newBranchName[TAILLE_MAX_TITRE];
 
-    strcpy_s(newBranchName, TAILLE_MAX_TITRE, storyFlowChoix[branchId][choix]);
-
+    strcpy(newBranchName, storyFlowChoix[branchId][choix]);
 
     // Trouve l'ID de la destination.
     for(int j = 0; j < MAX_BRANCHE; j++){
