@@ -5,11 +5,11 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
+#include "directory.h"
 
 #define TAILLE_MAX_TITRE 255
 #define MAX_CHOIX 16
 #define MAX_BRANCHE 255
-#define MAX_PATH_LEN 260
 #define MAX_HISTOIRE 255
 
 char nomHistoire[TAILLE_MAX_TITRE] = {0};
@@ -26,6 +26,7 @@ void loadStoryFlow();
 void printBranch(int branchId);
 int gotoBranch(int branchId, int choix);
 void printStoryFlow();
+
 
 //TODO
 //  userInput()  handles meta command (quit, save, settings)
@@ -66,6 +67,8 @@ void choisirHistoire(){
     // Reads and stores all stories from liste.txt inside histoires.
     FILE *file;
     char textBuffer[TAILLE_MAX_TITRE];
+
+
 
     file = fopen("data/Histoires/liste.txt","r");
     if (file != NULL){
@@ -191,7 +194,7 @@ void loadStoryFlow(){
     FILE *storyFlowFile;
 
     // Makes path
-    char path[MAX_PATH_LEN] = "data/Histoires/";
+    char path[MAX_PATH] = "data/Histoires/";
     strcat(path,nomHistoire);
     strcat(path,"/_StoryFlow.txt");
 
@@ -229,7 +232,7 @@ void loadStoryFlow(){
 
 // Print le fichier corespondant au branchID donnée.
 void printBranch(int branchId){
-    char path[MAX_PATH_LEN] = "data/Histoires/";
+    char path[MAX_PATH] = "data/Histoires/";
     strcat(path,nomHistoire);
     strcat(path,"/");
     strcat(path,storyFlowBranches[branchId]);
