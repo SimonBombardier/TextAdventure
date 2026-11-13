@@ -17,6 +17,9 @@
         #ifdef _WIN32
             HANDLE handle;
             WIN32_FIND_DATA *p_data;
+        #else
+            DIR *dr;
+            struct dirent *de;
         #endif
     } SB_DIR;
 
@@ -24,5 +27,11 @@
     int sb_dir_next(SB_DIR *SB_DIR);
     void sb_dir_close(SB_DIR *SB_DIR);
     void convertSlashesToBackslashes(char str[]);
+
+    #ifdef _WIN32
+    int isDataValideDir(WIN32_FIND_DATA *data);
+    #else
+    int isDataValideDir(struct dirent *data);
+    #endif
 
 #endif
