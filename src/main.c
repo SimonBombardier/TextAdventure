@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
-#include "directory.h"
+#include "sb_directory.h"
 
 #define TAILLE_MAX_TITRE 255
 #define MAX_CHOIX 16
@@ -64,20 +64,21 @@ void choisirHistoire(){
     int choixUtilisateur;
     int nbrHistoire = 0;
     
-    // Reads and stores all stories from liste.txt inside histoires.
-    FILE *file;
-    char textBuffer[TAILLE_MAX_TITRE];
+    // Reads and stores all stories from data/Histoires/ inside histoires.
+    SB_DIR *dir;
 
-
-
-    file = fopen("data/Histoires/liste.txt","r");
-    if (file != NULL){
+    dir = sb_dir_open("data/Histoires/");
+    if (dir != NULL){
         int i = 0;
-        while (fgets(textBuffer, TAILLE_MAX_TITRE, file)) {
-            stripTraillingNewLine(textBuffer);
-            strcpy(histoires[i],textBuffer);
-            i++;
+        // TODO : check if busting histoire size.
+        while (sb_dir_next(dir)) {
+            stripTraillingNewLine(dir->name);
+            if(dir->name[0]!='.'){
+                strcpy(histoires[i],dir->name);
+                i++;
+            }
         }
+        sb_dir_close(dir);
     }
 
     // Prints and counts the stories.
