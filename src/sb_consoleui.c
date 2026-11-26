@@ -3,7 +3,7 @@
         #include <windows.h>
 #endif
 
-int sb_initconsole(){
+void sb_initconsole(){
     #ifdef _WIN32
     // Set console to UTF-8 output    
     SetConsoleOutputCP(CP_UTF8);
