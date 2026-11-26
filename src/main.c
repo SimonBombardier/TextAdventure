@@ -28,10 +28,20 @@ int gotoBranch(int branchId, int choix);
 void printStoryFlow();
 
 
+//TODO : inventaire
+
 //TODO
 //  userInput()  handles meta command (quit, save, settings)
-
-
+// enum input map
+/*
+enum inputKey{
+    SAVE,
+    OPTION,
+    QUIT
+};
+Linked list of inputs
+char inputValue[] = {"s", "o", "q"}
+*/
 
 int main(){
     // Set console to UTF-8 output
@@ -43,7 +53,7 @@ int main(){
         GetConsoleMode(handle, &mode);
         SetConsoleMode(handle, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING | ENABLE_PROCESSED_OUTPUT);
     #else
-        printf("\033%G");
+        //printf("\033%G");
     #endif
     
     printf("\033[1;3;4;34;52m");
@@ -195,7 +205,7 @@ void loadStoryFlow(){
     FILE *storyFlowFile;
 
     // Makes path
-    char path[MAX_PATH] = "data/Histoires/";
+    char path[TAILLE_MAX_TITRE] = "data/Histoires/";
     strcat(path,nomHistoire);
     strcat(path,"/_StoryFlow.txt");
 
@@ -233,7 +243,7 @@ void loadStoryFlow(){
 
 // Print le fichier corespondant au branchID donnée.
 void printBranch(int branchId){
-    char path[MAX_PATH] = "data/Histoires/";
+    char path[TAILLE_MAX_TITRE] = "data/Histoires/";
     strcat(path,nomHistoire);
     strcat(path,"/");
     strcat(path,storyFlowBranches[branchId]);
