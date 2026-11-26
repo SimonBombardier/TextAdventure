@@ -1,2 +1,1 @@
-Test utf-8 ÉÉÉééép^^çè;.é
 Incroyable! C'est la branche A!

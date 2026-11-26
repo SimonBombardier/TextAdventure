@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "sb_directory.h"
+#include "sb_consoleui.c"
 
 #define TAILLE_MAX_TITRE 255
 #define MAX_CHOIX 16
@@ -44,17 +45,8 @@ char inputValue[] = {"s", "o", "q"}
 */
 
 int main(){
-    // Set console to UTF-8 output
-    #ifdef _WIN32
-        SetConsoleOutputCP(CP_UTF8);
-        // Enable ANSI escape sequences.
-        HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
-        DWORD mode = 0;
-        GetConsoleMode(handle, &mode);
-        SetConsoleMode(handle, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING | ENABLE_PROCESSED_OUTPUT);
-    #else
-        //printf("\033%G");
-    #endif
+    sb_initconsole();
+    clearscreen();
     
     printf("\033[1;3;4;34;52m");
     printFile("data/bienvenue.txt");
@@ -109,17 +101,13 @@ void choisirHistoire(){
 }
 
 void histoire(){
-    
-    //loop
-    //  display text
-    //  display choice
-
     int storyEnded = 0;
     int branchId = 0;
     
     loadStoryFlow();
 
     while(storyEnded == 0){
+        clearscreen();
         printBranch(branchId);
                
         int nbrChoix = printChoix(branchId);
