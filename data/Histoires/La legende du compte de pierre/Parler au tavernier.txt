@@ -1,19 +1,19 @@
-Vous approche le comptoire de la taverne, le grand homme maigre qui si tient deriere vous regarde intriguer, puis viens vous saluer.
+Vous approchez le comptoire de la taverne, le grand homme maigre qui si tient derière vous regarde intrigué, puis viens vous saluer.
 
     "Bonjour mon brave!
-    C'est pas souvent qu'on voit des nouvelles tetes dans le coin.
+    C'est pas souvent qu'on voit des nouvelles têtes dans le coin.
     Si c'est pas indiscret...  qu'est-ce que vous venez faire dans 
     notre coin de pays?"
 
 Vous lui expliquer la raison de votre visite.
 
-    "Ah je vois, c'est Marcelin que vous avez rencontrer.
-    Ca fait quelques mois deja qu'on cherche a se debarasser du 
+    "Ah je vois, c'est Marcelin que vous avez rencontré.
+    Ça fait quelques mois déjà qu'on cherche à se debarasser du 
     compte qui vie un peu plus haut dans la montagne. Il se fait 
-    appeler  le compte de pierre parce qu'il  transformerait les 
+    appeler le compte de pierre parce qu'il transformerait les 
     gens en pierre.  Passez par le petit ravin,  puis suivez les 
-    epinettes, vous trouverez son manoire."
+    épinettes, vous trouverez son manoire."
 
-Il vous offre un breuvage puis vous souhaite bonne chance dans vos aventure.
+Il vous offre un breuvage, puis vous souhaite bonne chance dans vos aventures.
 
-Que faite vous?
+Que faites-vous?

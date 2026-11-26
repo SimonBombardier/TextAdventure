@@ -1,5 +1,5 @@
-La dame vous regarde offusque.
+La dame vous regarde offusquée.
 
-    "Je n'ai pas besoin de votre aide. De plus, ca ne repond pas a ma question. Qui etes vous?"
+    "Je n'ai pas besoin de votre aide. De plus, ça ne répond pas a ma question. Qui êtes vous?"
 
-Que repondez vous?
+Que repondez-vous?

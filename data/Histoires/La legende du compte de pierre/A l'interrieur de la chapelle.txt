@@ -1,15 +1,15 @@
-Vous penetrez dans la chapelle, une dame se tiens seul, assise au milieu de vitre et de mobilier brise. Seul son banc est intacte.
+Vous pénètrez dans la chapelle, une dame se tiens seul, assise au milieu de vitre et de mobilier brisé. Seul son banc est intacte.
 
-Elle se retourne en sursaut en vous entendant entrer. Elle point sont chandelier vers vous en guisse de deterrant si vous veniez a l'attaquer.
+Elle se retourne en sursaut en vous entendant entrer. Elle point sont chandelier vers vous en guisse de déterrant si vous veniez à l'attaquer.
 
-    "AHHHH! QUE FAITE VOUS ICI! FOUTTEZ LE CAMPS SALE VERMINE! JE VOUS DIS DE NE PAS REVENIR!"
+    "AHHHH! QUE FAITE VOUS ICI! FOUTTEZ LE CAMPS SALE VERMINE! JE VOUS AI DIS DE NE PAS REVENIR!"
 
-Vous restez immobile de peur de la terroriser encors plus. Votre strategie semble fonctionner, apres un instant la dame semble s'etre calmer.
+Vous restez immobile de peur de la terroriser encors plus. Votre stratégie semble fonctionner, après un instant la dame semble s'être calmer.
 
-    "Oh... vous n'etes pas d'ici... desole, je croyais que vous etiez l'un de ces gamins efrontes qui ont sacage la chapelle. Il sont tous devenu fou depuis que..."
+    "Oh... vous n'êtes pas d'ici... désolé, je croyais que vous étiez l'un de ces gamins éfrontés qui ont sacagé la chapelle. Il sont tous devenu fou depuis que..."
 
-Elle arrete soudainement sont discourt, vous devisagent de la tete au pied.
+Elle arrête soudainement sont discourt, vous dévisagent de la tête au pied.
 
-    "Mais vous etes qui au juste?"
+    "Mais vous êtes qui au juste?"
 
-Que repondez vous?
+Que répondez-vous?

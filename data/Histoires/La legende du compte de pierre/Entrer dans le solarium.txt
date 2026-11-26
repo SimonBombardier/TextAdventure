@@ -1,6 +1,6 @@
-Vous penetrez dans le solarium. L'aire humide est stagnante. Un porte au fond menne au manoire, vous entendez une voix grave y sortir.
+Vous pénétrez dans le solarium. L'aire humide est stagnante. Un porte au fond mènne au manoire, vous entendez une voix grave y sortir.
 
-    "Que faite vous la? Ce n'est pas chez vous ici. Quittez imediatement!"
+    "Que faite vous là? Ce n'est pas chez vous ici. Quittez imédiatement!"
 
 Votre interlocuteur, ne semble pas vouloir se montrer.
 

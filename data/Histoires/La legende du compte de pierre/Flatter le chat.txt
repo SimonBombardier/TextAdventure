@@ -1,5 +1,5 @@
-Vous approcher de l'etagere sur laquelle est perche le chat. Vous devez grimpez sur une chaise pour l'atteindre, mais vous etes un aventurier, cela nous vous fait pas peur.
+Vous approcher de l'étagère sur laquelle est perché le chat. Vous devez grimpez sur une chaise pour l'atteindre, mais vous êtes un aventurier, cela ne vous fait pas peur.
 
-Vous carresse le chat.
+Vous carressez le chat.
 
-Que faite vous?
+Que faite-vous?
