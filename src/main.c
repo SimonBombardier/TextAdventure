@@ -45,8 +45,8 @@ char inputValue[] = {"s", "o", "q"}
 */
 
 int main(){
-    sb_initconsole();
-    clearscreen();
+    sbcui_init();
+    sbcui_clearscreen();
     
     printf("\033[1;3;4;34;52m");
     printFile("data/bienvenue.txt");
@@ -107,7 +107,7 @@ void histoire(){
     loadStoryFlow();
 
     while(storyEnded == 0){
-        clearscreen();
+        sbcui_clearscreen();
         printBranch(branchId);
                
         int nbrChoix = printChoix(branchId);
