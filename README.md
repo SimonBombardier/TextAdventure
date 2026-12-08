@@ -1,3 +1,4 @@
+![https://github.com/SimonBombardier/TextAdventure/blob/master/data/cover.jpg](https://github.com/SimonBombardier/TextAdventure/blob/master/data/cover.jpg)
 # **TexteAdventure**
 
 TextAdventure est un engin de jeux texte.
